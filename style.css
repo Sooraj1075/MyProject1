@@ -16,41 +16,61 @@ body {
     box-shadow: 0 0 10px rgba(0,0,0,0.4);
 }
 
-input {
-    width: 90%;
+h1 {
+    margin-bottom: 20px;
+}
+
+.form input {
+    width: 70%;
     padding: 10px;
-    margin: 8px 0;
     border-radius: 8px;
     border: none;
 }
 
-button {
+.form button {
     background-color: #00ffcc;
     color: black;
     font-weight: bold;
-    padding: 10px 20px;
+    padding: 10px 15px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
 }
 
-button:hover {
+.form button:hover {
     background-color: #00b3a4;
 }
 
-.result {
+.task-list {
+    list-style: none;
+    padding: 0;
     margin-top: 20px;
-    padding: 15px;
-    border-radius: 10px;
+}
+
+.task-list li {
     background-color: #fff;
     color: #000;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.category {
-    font-weight: bold;
+.delete-btn {
+    background-color: #ff4d4d;
+    color: #fff;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 6px;
 }
 
-.category.underweight { color: #f0ad4e; }
-.category.normal { color: #28a745; }
-.category.overweight { color: #ffc107; }
-.category.obese { color: #dc3545; }
+.delete-btn:hover {
+    background-color: #e60000;
+}
+
+.no-task {
+    color: #ddd;
+    margin-top: 15px;
+}

@@ -1,31 +1,24 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
+# Temporary in-memory task list
+tasks = []
+
 @app.route("/", methods=["GET", "POST"])
 def home():
-    bmi = None
-    category = None
     if request.method == "POST":
-        try:
-            height = float(request.form["height"])
-            weight = float(request.form["weight"])
-            height_m = height / 100  # convert cm to meters
-            bmi = round(weight / (height_m ** 2), 2)
+        task = request.form.get("task")
+        if task:
+            tasks.append(task)
+        return redirect(url_for("home"))
+    return render_template("index.html", tasks=tasks)
 
-            if bmi < 18.5:
-                category = "Underweight"
-            elif 18.5 <= bmi < 24.9:
-                category = "Normal"
-            elif 25 <= bmi < 29.9:
-                category = "Overweight"
-            else:
-                category = "Obese"
-        except:
-            bmi = "Invalid Input"
-            category = "Please enter valid numbers"
-
-    return render_template("index.html", bmi=bmi, category=category)
+@app.route("/delete/<int:task_id>")
+def delete(task_id):
+    if 0 <= task_id < len(tasks):
+        tasks.pop(task_id)
+    return redirect(url_for("home"))
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
